@@ -1,0 +1,24 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Menú McDonald's";
+}
+
+<div class="text-center">
+    <h1 class="display-4" style="color: #FFBC0D;">🍟 McDonald's Delivery 🍔</h1>
+
+    @if (!string.IsNullOrEmpty(Model.MensajeError))
+    {
+        <div class="alert alert-danger">@Model.MensajeError</div>
+    }
+    else
+    {
+        <h3>Catálogo de Hoy:</h3>
+        <ul class="list-group shadow">
+            @foreach (var item in Model.Productos)
+            {
+                <li class="list-group-item">@item</li>
+            }
+        </ul>
+    }
+</div>
